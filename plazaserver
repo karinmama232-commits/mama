@@ -1,0 +1,89 @@
+-- ==========================================
+-- PENGATURAN DAFTAR NAMA (BLACKLIST)
+-- ==========================================
+local Blacklist = {
+    "void_wanderfox",
+    "shadowmefox",
+    "aethelfire",
+    "kryptic_vo",
+    "ChzMilk10",
+    "popochop",
+    "ChzMilk9",
+    "evestore",
+    "ChzMilk8",
+    "mamastore",
+    "ChzMilk7",
+    "Ziochop",
+    "ChzMilk6",
+    "Pocilstore",
+    "ChzMilk5",
+    "Pocistore",
+    "ChzMilk15",
+    "ChzMilk31",
+    "Pocix",
+    "Secretbank_fish"
+}
+
+-- ==========================================
+-- KODE SISTEM SERVER HOP (CEK AWAL SAJA)
+-- ==========================================
+-- Tunggu sampai game & daftar pemain benar-benar termuat sempurna
+if not game:IsLoaded() then
+    game.Loaded:Wait()
+end
+task.wait(30) -- Jeda 30 detik agar semua karakter/nama ter-load
+
+local Players = game:GetService("Players")
+local TeleportService = game:GetService("TeleportService")
+local HttpService = game:GetService("HttpService")
+local LocalPlayer = Players.LocalPlayer
+local PlaceId = 79378095465365
+local JobId = game.JobId
+
+local function ServerHop()
+    warn("[Auto-Hop] Target ditemukan di server ini! Mencari server lain...")
+    
+    local servers = {}
+    local success, req = pcall(function()
+        return game:HttpGet("https://games.roblox.com/v1/games/" .. PlaceId .. "/servers/Public?sortOrder=Desc&limit=100")
+    end)
+    
+    if success and req then
+        local body = HttpService:JSONDecode(req)
+        if body and body.data then
+            for _, v in ipairs(body.data) do
+                if type(v) == "table" and tonumber(v.playing) and tonumber(v.maxPlayers) and v.playing < v.maxPlayers and v.id ~= JobId then
+                    table.insert(servers, v.id)
+                end
+            end
+        end
+    end
+    
+    if #servers > 0 then
+        local randomServer = servers[math.random(1, #servers)]
+        TeleportService:TeleportToPlaceInstance(PlaceId, randomServer, LocalPlayer)
+    else
+        TeleportService:Teleport(PlaceId, LocalPlayer)
+    end
+end
+
+local function CheckInitialPlayers()
+    for _, player in ipairs(Players:GetPlayers()) do
+        if player ~= LocalPlayer then
+            local playerName = string.lower(player.Name)
+            local displayName = string.lower(player.DisplayName)
+            
+            for _, target in ipairs(Blacklist) do
+                local targetLower = string.lower(target)
+                if playerName == targetLower or displayName == targetLower then
+                    ServerHop()
+                    return -- Langsung hentikan pengecekan jika sudah ketemu satu
+                end
+            end
+        end
+    end
+    print("[Auto-Hop] Server aman! Tidak ada target di dalam server.")
+end
+
+-- Jalankan pengecekan 1x saja saat masuk
+CheckInitialPlayers()

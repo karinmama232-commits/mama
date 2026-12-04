@@ -40,31 +40,58 @@ local LocalPlayer = Players.LocalPlayer
 local PlaceId = 79378095465365
 local JobId = game.JobId
 
-local function ServerHop()
-    warn("[Auto-Hop] Target ditemukan di server ini! Mencari server lain...")
-    
+local isHopping = false
+local triedServers = {}
+
+local function FetchServers()
     local servers = {}
     local success, req = pcall(function()
         return game:HttpGet("https://games.roblox.com/v1/games/" .. PlaceId .. "/servers/Public?sortOrder=Desc&limit=100")
     end)
-    
+
     if success and req then
         local body = HttpService:JSONDecode(req)
         if body and body.data then
             for _, v in ipairs(body.data) do
-                if type(v) == "table" and tonumber(v.playing) and tonumber(v.maxPlayers) and v.playing < v.maxPlayers and v.id ~= JobId then
+                if type(v) == "table" and tonumber(v.playing) and tonumber(v.maxPlayers) and v.playing < v.maxPlayers and v.id ~= JobId and not triedServers[v.id] then
                     table.insert(servers, v.id)
                 end
             end
         end
     end
-    
+
+    return servers
+end
+
+local function TryNextServer()
+    local servers = FetchServers()
     if #servers > 0 then
         local randomServer = servers[math.random(1, #servers)]
-        TeleportService:TeleportToPlaceInstance(PlaceId, randomServer, LocalPlayer)
+        triedServers[randomServer] = true
+        pcall(function()
+            TeleportService:TeleportToPlaceInstance(PlaceId, randomServer, LocalPlayer)
+        end)
     else
-        TeleportService:Teleport(PlaceId, LocalPlayer)
+        triedServers = {}
+        pcall(function()
+            TeleportService:Teleport(PlaceId, LocalPlayer)
+        end)
     end
+end
+
+TeleportService.TeleportInitFailed:Connect(function(player, teleportResult, errorMessage, placeId)
+    if player == LocalPlayer and isHopping then
+        warn("[Auto-Hop] Gagal teleport (" .. tostring(teleportResult) .. "), coba server lain...")
+        task.wait(1.5)
+        TryNextServer()
+    end
+end)
+
+local function ServerHop()
+    if isHopping then return end
+    isHopping = true
+    warn("[Auto-Hop] Target ditemukan di server ini! Mencari server lain...")
+    TryNextServer()
 end
 
 local function CheckInitialPlayers()

@@ -9,7 +9,7 @@ local SCRIPT_START_TIME = os.time()
 local serverMap = {
     ["chzmilk21"]    = "B1", ["chzmilk22"]    = "B1", ["chzmilk23"]   = "B1", ["chzmilk24"]    = "B1",
     ["chzmilk16"]    = "B2", ["chzmilk17"]    = "B2", ["chzmilk18"]   = "B2", ["chzmilk20"]    = "B2",
-    ["gigafishrod"]  = "B3", ["fastreelfish"] = "B3", ["bercandcanda"] = "B3", ["yuumaainn"]    = "B3",
+    ["gigafishrod"]  = "VIP-40", ["fastreelfish"] = "VIP-40",
     ["chzmilk25"]    = "B4", ["chzmilk26"]    = "B4", ["chzmilk27"]   = "B4", ["chzmilk28"]    = "B4",
     ["gosfintiga"]   = "B5", ["gosfindua"]    = "B5", ["goafinsatu"]  = "B5", ["gosfinempat"]  = "B5",
     ["longfishbit"]  = "B6", ["botolyklttt"]  = "B6", ["maachaamichi"] = "B6", ["uunnttuunngg"] = "B6",

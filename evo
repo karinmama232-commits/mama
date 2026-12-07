@@ -1,5 +1,5 @@
 -- [[ CONFIGURATION ]] --
-local webhook_url = "https://discord.com/api/webhooks/1501314866235969647/ue6JQKQryItIT4VE-_QKcSbMVqFnUGc39Ki6yoD5wN6G4N2qW_1JGkfyCHMeYzs2OaiA"
+local webhook_url = "https://discord.com/api/webhooks/1531748844839239900/uJRORcLF4R19OaC7XMW2Qdj1G2Dz3j6kWJ2445fCYpepF56-JNUw9otOni426TeSP9D-"
 
 local BATCH_SIZE = 10
 local TARGET_ITEM_LOWER = "evolved enchant stone"

@@ -1,0 +1,91 @@
+-- [[ CONFIGURATION ]] --
+local webhook_url = "https://discord.com/api/webhooks/1471473387120361573/OJN4BmXmdHbf89_fJ6oV-QRp7j0XVeQVR4mxYR_aIIZTwmaoHYxU9oYqsGK8OQRecxY4"
+
+local BATCH_SIZE = 10
+local TARGET_ITEM_LOWER = "evolved enchant stone"
+
+local Players = game:GetService("Players")
+local TextChatService = game:GetService("TextChatService")
+local HttpService = game:GetService("HttpService")
+
+local localPlayer = Players.LocalPlayer
+local localPlayerName = localPlayer.Name
+
+-- Batch & Cumulative State (Perorangan, tanpa reset)
+local batchCount = 0
+local batchStartTime = nil
+local totalEvo = 0
+
+-- [[ HELPER FUNCTIONS ]] --
+local function sendWebhookPayload(descriptionText, embedColor)
+    local req = request or http_request or (http and http.request)
+    if not req then return end
+
+    local embedData = {
+        ["description"] = descriptionText,
+        ["color"] = embedColor
+    }
+
+    req({
+        Url = webhook_url,
+        Method = "POST",
+        Headers = {["Content-Type"] = "application/json"},
+        Body = HttpService:JSONEncode({
+            ["embeds"] = {embedData}
+        })
+    })
+end
+
+local function formatDuration(seconds)
+    if seconds < 60 then
+        return string.format("%d detik", seconds)
+    end
+    local mins = math.floor(seconds / 60)
+    local secs = seconds % 60
+    if secs > 0 then
+        return string.format("%d menit %d detik", mins, secs)
+    else
+        return string.format("%d menit", mins)
+    end
+end
+
+local function sendBatchSummary()
+    local elapsedBatch = batchStartTime and (os.time() - batchStartTime) or 0
+    local durationStr = formatDuration(elapsedBatch)
+
+    local description = "**" .. localPlayerName .. " Evo: " .. totalEvo .. "**\n" ..
+                        BATCH_SIZE .. " Evo dalam waktu: " .. durationStr
+
+    sendWebhookPayload(description, 10181046) -- Purple
+
+    batchCount = 0
+    batchStartTime = nil
+end
+
+-- [[ CHAT MONITORING ]] --
+local channel = TextChatService:FindFirstChild("RBXGeneral") or TextChatService.TextChannels:FindFirstChild("RBXGeneral")
+
+if channel then
+    channel.MessageReceived:Connect(function(message)
+        local rawText = message.Text
+        local txt = rawText:lower()
+
+        if txt:find("obtained") and txt:find(TARGET_ITEM_LOWER) then
+            local cleanerText = rawText:gsub("<[^>]*>", "")
+            local luckyPlayer = cleanerText:match("^(.-) obtained") or ""
+
+            if luckyPlayer:lower() == localPlayerName:lower() then
+                if batchCount == 0 then
+                    batchStartTime = os.time()
+                end
+
+                batchCount = batchCount + 1
+                totalEvo = totalEvo + 1
+
+                if batchCount >= BATCH_SIZE then
+                    sendBatchSummary()
+                end
+            end
+        end
+    end)
+end

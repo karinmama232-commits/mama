@@ -9,10 +9,10 @@ local SCRIPT_START_TIME = os.time()
 local serverMap = {
     ["chzmilk21"]    = "B1", ["chzmilk22"]    = "B1", ["chzmilk23"]   = "B1", ["chzmilk24"]    = "B1",
     ["chzmilk16"]    = "B2", ["chzmilk17"]    = "B2", ["chzmilk18"]   = "B2", ["chzmilk20"]    = "B2",
-    ["gigafishrod"]  = "VIP-40", ["fastreelfish"] = "VIP-40",
+    ["gigafishrod"]  = "SVIP-40", ["fastreelfish"] = "SVIP-40",
     ["chzmilk25"]    = "B4", ["chzmilk26"]    = "B4", ["chzmilk27"]   = "B4", ["chzmilk28"]    = "B4",
-    ["gosfintiga"]   = "VIP-41", ["gosfindua"]    = "VIP-41",
-    ["longfishbit"]  = "B6", ["botolyklttt"]  = "B6", ["maachaamichi"] = "B6", ["uunnttuunngg"] = "B6",
+    ["gosfintiga"]   = "SVIP-41", ["gosfindua"]    = "SVIP-41",
+    ["longfishbit"]  = "SVIP-42", ["botolyklttt"]  = "SVIP-42",
     ["claimpass20"]  = "B7", ["claimpass19"]  = "B7", ["claimpass18"] = "B7", ["claimpass17"]  = "B7",
     ["claimpass16"]  = "B8", ["claimpass15"]  = "B8", ["claimpass14"] = "B8", ["claimpass13"]  = "B8",
     ["claimpass12"]  = "B9", ["claimpass11"]  = "B9", ["claimpass10"] = "B9", ["claimpass9"]   = "B9"

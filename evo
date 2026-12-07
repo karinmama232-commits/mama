@@ -10,7 +10,7 @@ local serverMap = {
     ["chzmilk21"]    = "B1", ["chzmilk22"]    = "B1", ["chzmilk23"]   = "B1", ["chzmilk24"]    = "B1",
     ["chzmilk16"]    = "B2", ["chzmilk17"]    = "B2", ["chzmilk18"]   = "B2", ["chzmilk20"]    = "B2",
     ["gigafishrod"]  = "SVIP-40", ["fastreelfish"] = "SVIP-40",
-    ["chzmilk25"]    = "B4", ["chzmilk26"]    = "B4", ["chzmilk27"]   = "B4", ["chzmilk28"]    = "B4",
+    ["chzmilk23"]    = "SVIP-45", ["chzmilk24"]    = "SVIP-45",
     ["gosfintiga"]   = "SVIP-41", ["gosfindua"]    = "SVIP-41",
     ["longfishbit"]  = "SVIP-42", ["botolyklttt"]  = "SVIP-42",
     ["claimpass20"]  = "SVIP-44", ["claimpass19"]  = "SVIP-44",

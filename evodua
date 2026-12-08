@@ -37,22 +37,30 @@ local function sendWebhookPayload(descriptionText, embedColor)
 end
 
 local function formatDuration(seconds)
-    if seconds < 60 then
-        return string.format("%d detik", seconds)
-    end
-    local mins = math.floor(seconds / 60)
+    local hours = math.floor(seconds / 3600)
+    local mins = math.floor((seconds % 3600) / 60)
     local secs = seconds % 60
-    if secs > 0 then
-        return string.format("%d menit %d detik", mins, secs)
-    else
-        return string.format("%d menit", mins)
+
+    local parts = {}
+    if hours > 0 then
+        table.insert(parts, string.format("%d jam", hours))
     end
+    if mins > 0 then
+        table.insert(parts, string.format("%d menit", mins))
+    end
+    if secs > 0 or #parts == 0 then
+        table.insert(parts, string.format("%d detik", secs))
+    end
+
+    return table.concat(parts, " ")
 end
 
 local function sendBatchSummary()
     local elapsedBatch = batchStartTime and (os.time() - batchStartTime) or 0
     local durationStr = formatDuration(elapsedBatch)
 
+    -- Baris atas: totalEvo (terus bertambah: 10, 20, 30, dst.)
+    -- Baris bawah: BATCH_SIZE (tetap 10 per laporan) + format jam menit detik
     local description = "**" .. localPlayerName .. " Evo: " .. totalEvo .. "**\n" ..
                         BATCH_SIZE .. " Evo dalam waktu: " .. durationStr
 

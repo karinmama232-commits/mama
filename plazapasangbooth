@@ -1,0 +1,86 @@
+local Players = game:GetService("Players")
+
+local Player = Players.LocalPlayer
+local Character = Player.Character or Player.CharacterAdded:Wait()
+local Humanoid = Character:WaitForChild("Humanoid")
+local HRP = Character:WaitForChild("HumanoidRootPart")
+
+local StartPos = Vector3.new(-1166.1947, 14.980567, 2852.66553)
+
+local Booths = {
+
+Vector3.new(-1184.27673,14.964921,2875.64868),
+Vector3.new(-1174.82007,14.964921,2883.95898),
+Vector3.new(-1162.46667,14.964921,2893.1687),
+Vector3.new(-1126.81274,14.964921,2893.77539),
+Vector3.new(-1114.12732,14.964921,2886.69629),
+Vector3.new(-1105.11377,14.964921,2877.64771),
+Vector3.new(-1095.12769,14.964921,2845.22925),
+Vector3.new(-1097.92236,14.964921,2833.46069),
+Vector3.new(-1103.74817,14.964921,2823.53198),
+Vector3.new(-1109.27307,14.964921,2813.99121),
+Vector3.new(-1114.65552,14.964921,2802.34253),
+Vector3.new(-1115.34668,14.964921,2786.7644),
+Vector3.new(-1172.28638,14.964921,2785.08716),
+Vector3.new(-1171.52979,14.964921,2802.12891),
+Vector3.new(-1178.28174,14.964921,2813.35986),
+Vector3.new(-1185.08557,14.964921,2824.5166),
+Vector3.new(-1189.89075,14.964921,2832.69727),
+Vector3.new(-1191.03625,14.964921,2843.60449)
+
+}
+
+local function ClaimNearestBooth()
+
+    local nearest
+    local distance = math.huge
+
+    for _,v in ipairs(workspace:GetDescendants()) do
+
+        if v:IsA("ProximityPrompt")
+        and v.Parent
+        and v.Parent.Name == "ClaimAttachment" then
+
+            local dist = (HRP.Position - v.Parent.WorldPosition).Magnitude
+
+            if dist < distance then
+                distance = dist
+                nearest = v
+            end
+        end
+    end
+
+    if nearest and distance <= 15 then
+
+        print("Claim:",distance)
+
+        pcall(function()
+            fireproximityprompt(nearest)
+        end)
+
+        task.wait(1)
+    end
+end
+
+Humanoid:MoveTo(StartPos)
+Humanoid.MoveToFinished:Wait()
+
+for i,booth in ipairs(Booths) do
+
+    print("Menuju Booth",i)
+
+    Humanoid:MoveTo(booth)
+
+    Humanoid.MoveToFinished:Wait()
+
+    task.wait(0.5)
+
+    ClaimNearestBooth()
+
+    task.wait(0.5)
+
+end
+
+Humanoid:MoveTo(StartPos)
+
+print("Selesai")

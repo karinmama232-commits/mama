@@ -121,36 +121,32 @@ end
 -- 2. TATA LETAK TOMBOL
 -- ==========================================
 
--- Baris 1: 1 Tombol
+-- Baris 2: Auto Tombol 1
 local BtnAutoTombol1 = Instance.new("TextButton", MainFrame)
 BtnAutoTombol1.Size = UDim2.new(0, 200, 0, 28)
 BtnAutoTombol1.Position = UDim2.new(0, 10, 0, 42)
-BtnAutoTombol1.Text = "AUTO TOMBOL"
+BtnAutoTombol1.Text = "AUTO TOMBOL 1"
 styleBtn(BtnAutoTombol1, 9)
 
 -- ==========================================
 -- 3. LOGIKA EKSEKUSI TOMBOL
 -- ==========================================
 
--- AUTO TOMBOL
+-- AUTO TOMBOL 1
 BtnAutoTombol1.MouseButton1Click:Connect(function()
     BtnAutoTombol1.BackgroundTransparency = 0
     task.spawn(function()
         pcall(function()
             local hrp = Player.Character and Player.Character:FindFirstChild("HumanoidRootPart")
             if hrp then
-                -- Save lokasi awal
                 local savedCFrame = hrp.CFrame
-
-                -- TP ke tujuan
+                
+                -- Titik 1 (klik 2x)
                 hrp.CFrame = CFrame.new(163.450668, 99.6804047, 2900.3833, 0.18268685, 4.00444158e-08, -0.983171165, -2.31791883e-08, 1, 3.64228399e-08, 0.983171165, 1.61351359e-08, 0.18268685)
                 task.wait(0.5)
-
-                -- Klik
                 clickTimes(2)
+                
                 task.wait(0.5)
-
-                -- Balik ke lokasi awal
                 hrp.CFrame = savedCFrame
             end
         end)

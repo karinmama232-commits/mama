@@ -1,0 +1,101 @@
+local Players = game:GetService("Players")
+
+local Player = Players.LocalPlayer
+local Character = Player.Character or Player.CharacterAdded:Wait()
+local Humanoid = Character:WaitForChild("Humanoid")
+local HRP = Character:WaitForChild("HumanoidRootPart")
+
+local function HasBooth()
+	for _,v in ipairs(workspace:GetDescendants()) do
+		if v:IsA("ProximityPrompt")
+		and v.Enabled
+		and v.ActionText == "Edit Booth" then
+			return true
+		end
+	end
+
+	return false
+end
+
+local function GetNearestEmptyBooth()
+
+	local nearest
+	local nearestDistance = math.huge
+
+	for _,v in ipairs(workspace:GetDescendants()) do
+
+		if v:IsA("ProximityPrompt")
+		and v.Enabled
+		and v.ActionText == "Claim Booth"
+		and v.Parent
+		and v.Parent.Name == "ClaimAttachment" then
+
+			local pos = v.Parent.WorldPosition
+			local dist = (HRP.Position - pos).Magnitude
+
+			if dist < nearestDistance then
+				nearestDistance = dist
+				nearest = v
+			end
+		end
+	end
+
+	return nearest
+end
+
+print("Mencari booth...")
+
+while task.wait(0.2) do
+
+	if HasBooth() then
+		print("Booth berhasil didapat!")
+		break
+	end
+
+	local targetPrompt = GetNearestEmptyBooth()
+
+	if not targetPrompt then
+		continue
+	end
+
+	local targetPos = targetPrompt.Parent.WorldPosition
+
+	print("Menuju booth kosong:", targetPos)
+
+	Humanoid:MoveTo(targetPos)
+
+	while task.wait(0.1) do
+
+		if HasBooth() then
+			print("Booth berhasil didapat!")
+			return
+		end
+
+		if not targetPrompt.Parent
+		or not targetPrompt:IsDescendantOf(workspace)
+		or not targetPrompt.Enabled
+		or targetPrompt.ActionText ~= "Claim Booth" then
+
+			print("Booth direbut orang, cari target lain")
+			break
+		end
+
+		local dist = (HRP.Position - targetPos).Magnitude
+
+		if dist <= 10 then
+
+			pcall(function()
+				fireproximityprompt(targetPrompt)
+			end)
+
+			task.wait(0.5)
+
+			if HasBooth() then
+				print("Claim berhasil!")
+				return
+			end
+
+			break
+		end
+	end
+end

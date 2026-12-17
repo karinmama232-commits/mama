@@ -87,7 +87,7 @@ fields = {
     {
         name = "📋 Detail Trade",
         value =
-            "**Transaksi Berhasil** " .. status .. "\n\n" ..
+            "✅ **Transaksi Berhasil**\n\n" ..
             "👤 Pengirim: " .. sender .. "\n" ..
             "🎯 Penerima: " .. TARGET .. "\n" ..
             "💰 Saldo Awal: " .. tostring(totalTokens) .. "\n" ..

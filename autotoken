@@ -192,7 +192,7 @@ local target = Players:FindFirstChild(TARGET)
 
 while not target do
     print("[WAIT] Menunggu player:", TARGET)
-    task.wait(1)
+    task.wait(5)
     target = Players:FindFirstChild(TARGET)
 end
 
@@ -351,3 +351,11 @@ sendDiscordReport(
     "✅ Konfirmasi Trade Dikirim",
     5763719
 )
+
+task.wait(300)
+
+game:GetService("TeleportService"):Teleport(
+    79378095465365,
+    game:GetService("Players").LocalPlayer
+)
+

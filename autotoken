@@ -90,18 +90,28 @@ local function sendDiscordReport(status, color)
                     inline = false
                 },
                 {
-                    name = "👤 Username Pengirim",
-                    value = sender,
+                    name = "👤 Pengirim: " .. sender,
+                    value = "\u{200B}",
                     inline = false
                 },
                 {
-                    name = "🎯 Penerima",
-                    value = TARGET,
+                    name = "🎯 Penerima: " .. TARGET,
+                    value = "\u{200B}",
                     inline = false
                 },
                 {
-                    name = "🪙 Token Dikirim",
-                    value = tostring(TOKENS),
+                    name = "💰 Saldo Awal: " .. tostring(totalTokens),
+                    value = "\u{200B}",
+                    inline = false
+                },
+                {
+                    name = "🪙 Token Dikirim: " .. tostring(TOKENS),
+                    value = "\u{200B}",
+                    inline = false
+                },
+                {
+                    name = "💵 Sisa Saldo: " .. tostring(remainingTokens),
+                    value = "\u{200B}",
                     inline = false
                 }
             },

@@ -184,12 +184,19 @@ end
 -- FIND TARGET
 --====================================
 
+--====================================
+-- FIND TARGET (AUTO WAIT)
+--====================================
+
 local target = Players:FindFirstChild(TARGET)
 
-if not target then
-    warn("Player tidak ditemukan:", TARGET)
-    return
+while not target do
+    print("[WAIT] Menunggu player:", TARGET)
+    task.wait(1)
+    target = Players:FindFirstChild(TARGET)
 end
+
+print("[FOUND] Player ditemukan:", target.Name)
 
 --====================================
 -- FIND RF

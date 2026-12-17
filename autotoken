@@ -185,7 +185,7 @@ end
 --====================================
 
 --====================================
--- FIND TARGET (AUTO WAIT)
+-- FIND TARGET (AUTO WAIT + DELAY 10 DETIK)
 --====================================
 
 local target = Players:FindFirstChild(TARGET)
@@ -197,6 +197,12 @@ while not target do
 end
 
 print("[FOUND] Player ditemukan:", target.Name)
+
+-- Tunggu 5 detik setelah player terdeteksi
+print("[WAIT] Menunggu loading player 10 detik...")
+task.wait(10)
+
+print("[READY] Melanjutkan script...")
 
 --====================================
 -- FIND RF

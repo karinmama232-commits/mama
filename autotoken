@@ -243,7 +243,7 @@ repeat
     end
 
     task.wait(0.2)
-until os.clock() - start >= 120
+until os.clock() - start >= 30
 
 if not tradingOpened then
     warn("Trading tidak terbuka atau partner tidak cocok")
@@ -271,7 +271,7 @@ local cooldownStart = os.clock()
 local started = lock.Visible
 local cooldownFinished = false
 
-while os.clock() - cooldownStart < 120 do
+while os.clock() - cooldownStart < 30 do
     if lock.Visible then
         started = true
     end
@@ -312,7 +312,7 @@ local theirReady =
 
 local readyStart = os.clock()
 
-while os.clock() - readyStart < 120 do
+while os.clock() - readyStart < 60 do
     if not trading.Enabled then
         warn("Trading sudah ditutup")
         break

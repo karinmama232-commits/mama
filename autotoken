@@ -86,27 +86,27 @@ local function sendDiscordReport(status, color)
             fields = {
                 {
                     name = "✅ Status Trade",
-                    value = status,
+                    value = "\u{200B}",
                     inline = false
                 },
                 {
                     name = "👤 Pengirim: " .. sender,
-                    value = "\u{200B}",
+                    value = status,
                     inline = false
                 },
                 {
                     name = "🎯 Penerima: " .. TARGET,
-                    value = "\u{200B}",
+                    value = status,
                     inline = false
                 },
                 {
                     name = "💰 Saldo Awal: " .. tostring(totalTokens),
-                    value = "\u{200B}",
+                    value = status,
                     inline = false
                 },
                 {
                     name = "🪙 Token Dikirim: " .. tostring(TOKENS),
-                    value = "\u{200B}",
+                    value = status,
                     inline = false
                 },
                 {

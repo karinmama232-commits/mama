@@ -1,6 +1,6 @@
 local RS = game:GetService("ReplicatedStorage")
 
-local TARGET = "claimpass18"
+local TARGET = "Abittipsy_91"
 local TOKENS = 0 -- Nanti otomatis terisi 90% dari GUI
 
 --====================================

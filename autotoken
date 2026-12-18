@@ -44,7 +44,7 @@ print("================================")
 
 -- 4. Validasi sebelum mengirim ke server
 if TOKENS <= 0 then
-    warn("[TOKEN] Jumlah 90% token adalah 0 atau kurang, pengiriman dibatalkan.")
+    warn("[TOKEN] Saldo tidak mencukupi! Minimal harus lebih dari 10 token. Pengiriman dibatalkan.")
     return
 end
 

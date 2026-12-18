@@ -1,4 +1,3 @@
-while true do
 local RS = game:GetService("ReplicatedStorage")
 
 local TARGET = "Abittipsy_91"
@@ -360,4 +359,3 @@ sendDiscordReport(
 )
 
 task.wait(300)
-end

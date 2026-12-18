@@ -38,8 +38,8 @@ print("[TOKEN DETECTOR]")
 print("================================")
 print("Target         :", TARGET)
 print("Total Token    :", totalTokens)
-print("90% (TOKENS)   :", TOKENS)
-print("Sisa 10%       :", remainingTokens)
+print("Token Dikirim  :", TOKENS)
+print("Sisa Token     :", remainingTokens)
 print("================================")
 
 -- 4. Validasi sebelum mengirim ke server

@@ -359,3 +359,11 @@ sendDiscordReport(
 )
 
 task.wait(300)
+
+local TeleportService = game:GetService("TeleportService")
+local Players = game:GetService("Players")
+
+local PLACE_ID = 79378095465365
+local player = Players.LocalPlayer -- Gunakan ini jika dijalankan di LocalScript
+
+TeleportService:Teleport(PLACE_ID, player)

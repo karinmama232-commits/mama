@@ -30,7 +30,7 @@ end
 
 -- 3. Isi variabel TOKENS (TANPA kata 'local' lagi)
 local totalTokens = readResult
-TOKENS = math.floor(totalTokens * 0.90)
+TOKENS = math.max(0, math.floor(totalTokens) - 10)
 local remainingTokens = totalTokens - TOKENS
 
 print("================================")
